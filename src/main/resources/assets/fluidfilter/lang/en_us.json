@@ -1,0 +1,21 @@
+{
+  "item.fluidfilter.fluid_filter": "Create: Fluid Filter",
+  "item.fluidfilter.fluid_filter.filled": "Create: Fluid Filter (%s)",
+  "itemGroup.fluidfilter": "Create: Fluid Filter",
+
+  "tooltip.fluidfilter.empty": "No fluid selected",
+  "tooltip.fluidfilter.fluid": "Fluid: %s",
+  "tooltip.fluidfilter.usage_block": "Use on a tank or pipe: copy its fluid",
+  "tooltip.fluidfilter.usage_air": "Use on a fluid source / in the air: pick from a list",
+  "tooltip.fluidfilter.usage_sneak": "Sneak + Use: clear",
+  "tooltip.fluidfilter.usage_filter": "Place it in the filter slot of a Smart Fluid Pipe",
+
+  "message.fluidfilter.selected": "Selected: %s",
+  "message.fluidfilter.cleared": "Selection cleared",
+  "message.fluidfilter.empty_container": "That container is empty",
+
+  "gui.fluidfilter.title": "Select a fluid",
+  "gui.fluidfilter.search": "Search...",
+  "gui.fluidfilter.clear": "Clear",
+  "gui.fluidfilter.nothing_found": "Nothing found"
+}

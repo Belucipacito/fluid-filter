@@ -1,4 +1,4 @@
-package com.fluidvisor;
+package com.fluidfilter;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,7 +16,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 /** Client -> server: "put this fluid into the selector in my hand". "minecraft:empty" clears it. */
 public record SelectFluidPayload(ResourceLocation fluid, boolean offHand) implements CustomPacketPayload {
     public static final Type<SelectFluidPayload> TYPE =
-            new Type<>(ResourceLocation.fromNamespaceAndPath(FluidVisorMod.MOD_ID, "select_fluid"));
+            new Type<>(ResourceLocation.fromNamespaceAndPath(FluidFilterMod.MOD_ID, "select_fluid"));
 
     public static final StreamCodec<ByteBuf, SelectFluidPayload> STREAM_CODEC = StreamCodec.composite(
             ResourceLocation.STREAM_CODEC, SelectFluidPayload::fluid,
@@ -32,14 +32,14 @@ public record SelectFluidPayload(ResourceLocation fluid, boolean offHand) implem
         context.enqueueWork(() -> {
             Player player = context.player();
             ItemStack stack = player.getItemInHand(payload.offHand() ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
-            if (!(stack.getItem() instanceof FluidVisorItem)) return;
+            if (!(stack.getItem() instanceof FluidFilterItem)) return;
 
             // Never trust the client: only accept ids that really exist in the fluid registry.
             if (!BuiltInRegistries.FLUID.containsKey(payload.fluid())) return;
             Fluid fluid = BuiltInRegistries.FLUID.get(payload.fluid());
             if (fluid != Fluids.EMPTY && !fluid.isSource(fluid.defaultFluidState())) return;
 
-            FluidVisorItem.setFluid(stack, fluid);
+            FluidFilterItem.setFluid(stack, fluid);
         });
     }
 }

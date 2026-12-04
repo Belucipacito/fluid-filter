@@ -1,7 +1,7 @@
-package com.fluidvisor.client;
+package com.fluidfilter.client;
 
-import com.fluidvisor.FluidVisorItem;
-import com.fluidvisor.SelectFluidPayload;
+import com.fluidfilter.FluidFilterItem;
+import com.fluidfilter.SelectFluidPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Locale;
 
 /** Searchable list of every fluid in the game. Click one to put it into the selector in your hand. */
-public class FluidVisorScreen extends Screen {
+public class FluidFilterScreen extends Screen {
     private static final int ROW_H = 20;
 
     private record Entry(Fluid fluid, ResourceLocation id, Component name, String searchKey) {}
@@ -42,12 +42,12 @@ public class FluidVisorScreen extends Screen {
     private int left, top, listW, listH, rows;
     private boolean draggingScrollbar;
 
-    public FluidVisorScreen(InteractionHand hand) {
-        super(Component.translatable("gui.fluidvisor.title"));
+    public FluidFilterScreen(InteractionHand hand) {
+        super(Component.translatable("gui.fluidfilter.title"));
         this.hand = hand;
         Fluid held = Fluids.EMPTY;
         if (Minecraft.getInstance().player != null) {
-            held = FluidVisorItem.getFluidType(Minecraft.getInstance().player.getItemInHand(hand));
+            held = FluidFilterItem.getFluidType(Minecraft.getInstance().player.getItemInHand(hand));
         }
         this.current = held == Fluids.EMPTY ? null : BuiltInRegistries.FLUID.getKey(held);
     }
@@ -74,8 +74,8 @@ public class FluidVisorScreen extends Screen {
         rows = Math.max(3, (this.height - top - 36) / ROW_H);
         listH = rows * ROW_H;
 
-        search = new EditBox(this.font, left, 28, listW, 18, Component.translatable("gui.fluidvisor.search"));
-        search.setHint(Component.translatable("gui.fluidvisor.search"));
+        search = new EditBox(this.font, left, 28, listW, 18, Component.translatable("gui.fluidfilter.search"));
+        search.setHint(Component.translatable("gui.fluidfilter.search"));
         search.setValue(query);
         search.setResponder(text -> {
             query = text;
@@ -85,7 +85,7 @@ public class FluidVisorScreen extends Screen {
         addRenderableWidget(search);
         setInitialFocus(search);
 
-        addRenderableWidget(Button.builder(Component.translatable("gui.fluidvisor.clear"), b -> pick(null))
+        addRenderableWidget(Button.builder(Component.translatable("gui.fluidfilter.clear"), b -> pick(null))
                 .bounds(left, top + listH + 6, 100, 20).build());
         addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, b -> onClose())
                 .bounds(left + listW - 100, top + listH + 6, 100, 20).build());
@@ -153,7 +153,7 @@ public class FluidVisorScreen extends Screen {
         }
 
         if (shown.isEmpty()) {
-            graphics.drawCenteredString(this.font, Component.translatable("gui.fluidvisor.nothing_found"),
+            graphics.drawCenteredString(this.font, Component.translatable("gui.fluidfilter.nothing_found"),
                     this.width / 2, top + listH / 2 - 4, 0xFFAAAAAA);
         }
 

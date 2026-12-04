@@ -1,4 +1,4 @@
-package com.fluidvisor.client;
+package com.fluidfilter.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;

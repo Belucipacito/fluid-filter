@@ -1,4 +1,4 @@
-package com.fluidvisor;
+package com.fluidfilter;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -9,12 +9,12 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
  * It is read-only: nothing can be filled into it or really drained out of it, so the selection can
  * never be consumed by pumps, spouts, item drains etc.
  */
-public class FluidVisorHandler implements IFluidHandlerItem {
+public class FluidFilterHandler implements IFluidHandlerItem {
     public static final int AMOUNT = 1000;
 
     private final ItemStack container;
 
-    public FluidVisorHandler(ItemStack container) {
+    public FluidFilterHandler(ItemStack container) {
         this.container = container;
     }
 
@@ -30,7 +30,7 @@ public class FluidVisorHandler implements IFluidHandlerItem {
 
     @Override
     public FluidStack getFluidInTank(int tank) {
-        return FluidVisorItem.getFluid(container);
+        return FluidFilterItem.getFluid(container);
     }
 
     @Override

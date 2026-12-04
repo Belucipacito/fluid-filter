@@ -8,9 +8,9 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="Belucipacito"
 description='''
-Fluid Visor: a Create addon filter that lets a Smart Fluid Pipe see a fluid
-without a bucket. Pick the fluid from a tank, a pipe, a source block or a
-searchable list of every fluid in the game.
+Create: Fluid Filter is a fluid filter for Create's Smart Fluid Pipe.
+Pick a fluid from a tank, a pipe, a source block or a searchable list of
+every fluid in the game — no bucket needed.
 '''
 
 [[dependencies.${mod_id}]]

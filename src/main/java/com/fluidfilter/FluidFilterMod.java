@@ -1,4 +1,4 @@
-package com.fluidvisor;
+package com.fluidfilter;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -17,11 +17,11 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-@Mod(FluidVisorMod.MOD_ID)
-public class FluidVisorMod {
-    public static final String MOD_ID = "fluidvisor";
+@Mod(FluidFilterMod.MOD_ID)
+public class FluidFilterMod {
+    public static final String MOD_ID = "fluidfilter";
 
-    public FluidVisorMod(IEventBus modBus) {
+    public FluidFilterMod(IEventBus modBus) {
         ModRegistry.register(modBus);
         modBus.addListener(this::registerCapabilities);
         modBus.addListener(this::registerPayloads);
@@ -56,9 +56,9 @@ public class FluidVisorMod {
      */
     private void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         var stack = event.getItemStack();
-        if (!(stack.getItem() instanceof FluidVisorItem)) return;
+        if (!(stack.getItem() instanceof FluidFilterItem)) return;
 
-        InteractionResult result = FluidVisorItem.handleBlockClick(
+        InteractionResult result = FluidFilterItem.handleBlockClick(
                 event.getLevel(), event.getEntity(), stack, event.getPos(), event.getHitVec().getDirection());
         if (result != InteractionResult.PASS) {
             event.setCanceled(true);
@@ -72,7 +72,7 @@ public class FluidVisorMod {
      */
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerItem(Capabilities.FluidHandler.ITEM,
-                (stack, ctx) -> new FluidVisorHandler(stack),
+                (stack, ctx) -> new FluidFilterHandler(stack),
                 ModRegistry.FLUID_SELECTOR.get());
     }
 

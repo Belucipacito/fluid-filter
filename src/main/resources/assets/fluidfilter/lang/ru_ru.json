@@ -1,0 +1,21 @@
+{
+  "item.fluidfilter.fluid_filter": "Фильтр жидкостей",
+  "item.fluidfilter.fluid_filter.filled": "Фильтр жидкостей (%s)",
+  "itemGroup.fluidfilter": "Фильтр жидкостей",
+
+  "tooltip.fluidfilter.empty": "Жидкость не выбрана",
+  "tooltip.fluidfilter.fluid": "Жидкость: %s",
+  "tooltip.fluidfilter.usage_block": "ПКМ по баку или трубе: скопировать жидкость",
+  "tooltip.fluidfilter.usage_air": "ПКМ по источнику жидкости / в воздух: выбрать из списка",
+  "tooltip.fluidfilter.usage_sneak": "Shift + ПКМ: очистить",
+  "tooltip.fluidfilter.usage_filter": "Положите в слот фильтра умной трубы",
+
+  "message.fluidfilter.selected": "Выбрано: %s",
+  "message.fluidfilter.cleared": "Выбор очищен",
+  "message.fluidfilter.empty_container": "Эта ёмкость пуста",
+
+  "gui.fluidfilter.title": "Выберите жидкость",
+  "gui.fluidfilter.search": "Поиск...",
+  "gui.fluidfilter.clear": "Очистить",
+  "gui.fluidfilter.nothing_found": "Ничего не найдено"
+}

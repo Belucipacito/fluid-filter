@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "fluidfilter:item/fluid_filter_base",
+    "layer1": "fluidfilter:item/fluid_filter_fluid"
+  }
+}

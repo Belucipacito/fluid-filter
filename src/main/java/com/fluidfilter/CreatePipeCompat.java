@@ -1,4 +1,4 @@
-package com.fluidvisor;
+package com.fluidfilter;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;

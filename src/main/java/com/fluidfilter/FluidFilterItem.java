@@ -1,6 +1,6 @@
-package com.fluidvisor;
+package com.fluidfilter;
 
-import com.fluidvisor.client.ClientHooks;
+import com.fluidfilter.client.ClientHooks;
 import com.simibubi.create.content.logistics.filter.FilterItem;
 import com.simibubi.create.content.logistics.filter.FilterItemStack;
 import net.minecraft.ChatFormatting;
@@ -40,8 +40,8 @@ import java.util.List;
  * Extends Create's FilterItem on purpose: Create's filter slots only consume the item in survival,
  * give the old filter back on replacement and drop it when the block is broken for real FilterItems.
  */
-public class FluidVisorItem extends FilterItem {
-    public FluidVisorItem(Properties properties) {
+public class FluidFilterItem extends FilterItem {
+    public FluidFilterItem(Properties properties) {
         super(properties);
     }
 
@@ -49,7 +49,7 @@ public class FluidVisorItem extends FilterItem {
 
     @Override
     public FilterItemStack makeStackWrapper(ItemStack filter) {
-        return new FluidVisorFilterStack(filter);
+        return new FluidFilterStack(filter);
     }
 
     @Override
@@ -66,7 +66,7 @@ public class FluidVisorItem extends FilterItem {
     public List<Component> makeSummary(ItemStack stack) {
         Fluid fluid = getFluidType(stack);
         if (fluid == Fluids.EMPTY) return List.of();
-        return List.of(Component.translatable("tooltip.fluidvisor.fluid",
+        return List.of(Component.translatable("tooltip.fluidfilter.fluid",
                 getFluidName(fluid).copy().withStyle(ChatFormatting.AQUA)).withStyle(ChatFormatting.GRAY));
     }
 
@@ -86,7 +86,7 @@ public class FluidVisorItem extends FilterItem {
 
     public static FluidStack getFluid(ItemStack stack) {
         Fluid fluid = getFluidType(stack);
-        return fluid == Fluids.EMPTY ? FluidStack.EMPTY : new FluidStack(fluid, FluidVisorHandler.AMOUNT);
+        return fluid == Fluids.EMPTY ? FluidStack.EMPTY : new FluidStack(fluid, FluidFilterHandler.AMOUNT);
     }
 
     public static void setFluid(ItemStack stack, Fluid fluid) {
@@ -118,7 +118,7 @@ public class FluidVisorItem extends FilterItem {
     /**
      * Right-click on a block: copy the fluid from a tank / any fluid-handler block / Create pipe.
      * Sneak + right-click: clear.
-     * Called from the RightClickBlock event (see {@link FluidVisorMod}) BEFORE the block itself reacts,
+     * Called from the RightClickBlock event (see {@link FluidFilterMod}) BEFORE the block itself reacts,
      * so that Create tanks, basins etc. never get the chance to "pour" the selector into themselves.
      *
      * @return PASS if the click has nothing to do with fluids and should behave as usual
@@ -135,7 +135,7 @@ public class FluidVisorItem extends FilterItem {
 
         if (!level.isClientSide) {
             if (found == Fluids.EMPTY) {
-                player.displayClientMessage(Component.translatable("message.fluidvisor.empty_container")
+                player.displayClientMessage(Component.translatable("message.fluidfilter.empty_container")
                         .withStyle(ChatFormatting.RED), true);
             } else {
                 select(level, player, stack, found);
@@ -174,7 +174,7 @@ public class FluidVisorItem extends FilterItem {
 
     private static void select(Level level, Player player, ItemStack stack, Fluid fluid) {
         setFluid(stack, fluid);
-        player.displayClientMessage(Component.translatable("message.fluidvisor.selected",
+        player.displayClientMessage(Component.translatable("message.fluidfilter.selected",
                 getFluidName(fluid).copy().withStyle(ChatFormatting.AQUA)), true);
         level.playSound(null, player.blockPosition(), SoundEvents.BUCKET_FILL, SoundSource.PLAYERS, 0.5f, 1.2f);
     }
@@ -183,7 +183,7 @@ public class FluidVisorItem extends FilterItem {
         if (level.isClientSide) return;
         if (getFluidType(stack) == Fluids.EMPTY) return;
         setFluid(stack, Fluids.EMPTY);
-        player.displayClientMessage(Component.translatable("message.fluidvisor.cleared"), true);
+        player.displayClientMessage(Component.translatable("message.fluidfilter.cleared"), true);
         level.playSound(null, player.blockPosition(), SoundEvents.BUCKET_EMPTY, SoundSource.PLAYERS, 0.5f, 1.2f);
     }
 
@@ -219,22 +219,22 @@ public class FluidVisorItem extends FilterItem {
     public Component getName(ItemStack stack) {
         Fluid fluid = getFluidType(stack);
         if (fluid == Fluids.EMPTY) return super.getName(stack);
-        return Component.translatable("item.fluidvisor.fluid_visor.filled", getFluidName(fluid));
+        return Component.translatable("item.fluidfilter.fluid_filter.filled", getFluidName(fluid));
     }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         Fluid fluid = getFluidType(stack);
         if (fluid == Fluids.EMPTY) {
-            tooltip.add(Component.translatable("tooltip.fluidvisor.empty").withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("tooltip.fluidfilter.empty").withStyle(ChatFormatting.GRAY));
         } else {
-            tooltip.add(Component.translatable("tooltip.fluidvisor.fluid",
+            tooltip.add(Component.translatable("tooltip.fluidfilter.fluid",
                     getFluidName(fluid).copy().withStyle(ChatFormatting.AQUA)).withStyle(ChatFormatting.GRAY));
         }
         tooltip.add(Component.empty());
-        tooltip.add(Component.translatable("tooltip.fluidvisor.usage_block").withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.translatable("tooltip.fluidvisor.usage_air").withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.translatable("tooltip.fluidvisor.usage_sneak").withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.translatable("tooltip.fluidvisor.usage_filter").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("tooltip.fluidfilter.usage_block").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("tooltip.fluidfilter.usage_air").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("tooltip.fluidfilter.usage_sneak").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("tooltip.fluidfilter.usage_filter").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

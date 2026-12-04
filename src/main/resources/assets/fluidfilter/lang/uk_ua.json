@@ -1,0 +1,21 @@
+{
+  "item.fluidfilter.fluid_filter": "Фільтр рідин",
+  "item.fluidfilter.fluid_filter.filled": "Фільтр рідин (%s)",
+  "itemGroup.fluidfilter": "Фільтр рідин",
+
+  "tooltip.fluidfilter.empty": "Рідину не обрано",
+  "tooltip.fluidfilter.fluid": "Рідина: %s",
+  "tooltip.fluidfilter.usage_block": "ПКМ по баку або трубі: скопіювати рідину",
+  "tooltip.fluidfilter.usage_air": "ПКМ по джерелу рідини / в повітря: обрати зі списку",
+  "tooltip.fluidfilter.usage_sneak": "Shift + ПКМ: очистити",
+  "tooltip.fluidfilter.usage_filter": "Покладіть у слот фільтра розумної труби",
+
+  "message.fluidfilter.selected": "Обрано: %s",
+  "message.fluidfilter.cleared": "Вибір очищено",
+  "message.fluidfilter.empty_container": "Ця ємність порожня",
+
+  "gui.fluidfilter.title": "Оберіть рідину",
+  "gui.fluidfilter.search": "Пошук...",
+  "gui.fluidfilter.clear": "Очистити",
+  "gui.fluidfilter.nothing_found": "Нічого не знайдено"
+}

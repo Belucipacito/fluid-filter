@@ -1,4 +1,4 @@
-package com.fluidvisor.client;
+package com.fluidfilter.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionHand;
@@ -8,6 +8,6 @@ public final class ClientHooks {
     private ClientHooks() {}
 
     public static void openScreen(InteractionHand hand) {
-        Minecraft.getInstance().setScreen(new FluidVisorScreen(hand));
+        Minecraft.getInstance().setScreen(new FluidFilterScreen(hand));
     }
 }
