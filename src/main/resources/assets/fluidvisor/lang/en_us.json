@@ -1,0 +1,21 @@
+{
+  "item.fluidvisor.fluid_visor": "Fluid Visor",
+  "item.fluidvisor.fluid_visor.filled": "Fluid Visor (%s)",
+  "itemGroup.fluidvisor": "Fluid Visor",
+
+  "tooltip.fluidvisor.empty": "No fluid selected",
+  "tooltip.fluidvisor.fluid": "Fluid: %s",
+  "tooltip.fluidvisor.usage_block": "Use on a tank or pipe: copy its fluid",
+  "tooltip.fluidvisor.usage_air": "Use on a fluid source / in the air: pick from a list",
+  "tooltip.fluidvisor.usage_sneak": "Sneak + Use: clear",
+  "tooltip.fluidvisor.usage_filter": "Place it in the filter slot of a Smart Fluid Pipe",
+
+  "message.fluidvisor.selected": "Selected: %s",
+  "message.fluidvisor.cleared": "Selection cleared",
+  "message.fluidvisor.empty_container": "That container is empty",
+
+  "gui.fluidvisor.title": "Select a fluid",
+  "gui.fluidvisor.search": "Search...",
+  "gui.fluidvisor.clear": "Clear",
+  "gui.fluidvisor.nothing_found": "Nothing found"
+}

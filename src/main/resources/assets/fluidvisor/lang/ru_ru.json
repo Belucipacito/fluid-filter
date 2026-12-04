@@ -1,0 +1,21 @@
+{
+  "item.fluidvisor.fluid_visor": "Визор жидкостей",
+  "item.fluidvisor.fluid_visor.filled": "Визор жидкостей (%s)",
+  "itemGroup.fluidvisor": "Визор жидкостей",
+
+  "tooltip.fluidvisor.empty": "Жидкость не выбрана",
+  "tooltip.fluidvisor.fluid": "Жидкость: %s",
+  "tooltip.fluidvisor.usage_block": "ПКМ по баку или трубе: скопировать жидкость",
+  "tooltip.fluidvisor.usage_air": "ПКМ по источнику жидкости / в воздух: выбрать из списка",
+  "tooltip.fluidvisor.usage_sneak": "Shift + ПКМ: очистить",
+  "tooltip.fluidvisor.usage_filter": "Положите в слот фильтра умной трубы",
+
+  "message.fluidvisor.selected": "Выбрано: %s",
+  "message.fluidvisor.cleared": "Выбор очищен",
+  "message.fluidvisor.empty_container": "Эта ёмкость пуста",
+
+  "gui.fluidvisor.title": "Выберите жидкость",
+  "gui.fluidvisor.search": "Поиск...",
+  "gui.fluidvisor.clear": "Очистить",
+  "gui.fluidvisor.nothing_found": "Ничего не найдено"
+}

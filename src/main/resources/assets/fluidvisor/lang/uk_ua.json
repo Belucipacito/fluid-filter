@@ -1,0 +1,21 @@
+{
+  "item.fluidvisor.fluid_visor": "Візор рідин",
+  "item.fluidvisor.fluid_visor.filled": "Візор рідин (%s)",
+  "itemGroup.fluidvisor": "Візор рідин",
+
+  "tooltip.fluidvisor.empty": "Рідину не обрано",
+  "tooltip.fluidvisor.fluid": "Рідина: %s",
+  "tooltip.fluidvisor.usage_block": "ПКМ по баку або трубі: скопіювати рідину",
+  "tooltip.fluidvisor.usage_air": "ПКМ по джерелу рідини / в повітря: обрати зі списку",
+  "tooltip.fluidvisor.usage_sneak": "Shift + ПКМ: очистити",
+  "tooltip.fluidvisor.usage_filter": "Покладіть у слот фільтра розумної труби",
+
+  "message.fluidvisor.selected": "Обрано: %s",
+  "message.fluidvisor.cleared": "Вибір очищено",
+  "message.fluidvisor.empty_container": "Ця ємність порожня",
+
+  "gui.fluidvisor.title": "Оберіть рідину",
+  "gui.fluidvisor.search": "Пошук...",
+  "gui.fluidvisor.clear": "Очистити",
+  "gui.fluidvisor.nothing_found": "Нічого не знайдено"
+}
