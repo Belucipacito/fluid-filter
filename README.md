@@ -8,8 +8,6 @@
   <img alt="Requires Create 6.0.x" src="https://img.shields.io/badge/Requires-Create%206.0.x-c98a4b">
 </p>
 
----
-
 ## What is this?
 
 In [Create](https://github.com/Creators-of-Create/Create), a **Smart Fluid Pipe** only lets through the fluid you
@@ -19,10 +17,6 @@ walk it over to the pipe, and only then set the filter.
 **Fluid Filter** removes that whole detour. It's a fluid filter you can simply **point at a fluid** or
 **pick from a searchable list**, then drop into the pipe's filter slot. It behaves like Create's own filters,
 so it should feel familiar right away.
-
-<!-- Tip for the project page: add two screenshots here.
-     1) a few Fluid Filters with different fluids (the drop on the icon changes colour)
-     2) the searchable fluid list -->
 
 ## Quick start
 
@@ -45,12 +39,11 @@ Press <kbd>Enter</kbd> to take the first match. The list includes fluids added b
 
 ### Good to know
 
-- The **drop on the item icon** changes colour to match the selected fluid, and the item's name and tooltip
-  also show it, so you can tell your filters apart at a glance.
-- In **survival**, the filter is used up when you put it in a filter slot. If you replace a filter, the old one
-  goes back to your inventory, and it drops if the pipe is broken. In **creative** it is never used up.
-- An **empty filter** (no fluid selected) in a pipe lets nothing through, just like an empty bucket would.
-- It filters **fluids only**, not items.
+- The **drop on the item icon** changes colour to match the selected fluid, and the name and tooltip show it too,
+  so you can tell your filters apart at a glance.
+- In **survival**, the filter is used up when you put it in a filter slot. If you replace it, the old one goes back
+  to your inventory, and it drops if the pipe is broken. In **creative** it is never used up.
+- It filters **fluids only**. For items, use Create's regular filters.
 - It shows up in **Create's main creative tab**, next to the other filters.
 
 ## Crafting
@@ -61,14 +54,11 @@ A single row, the same pattern as Create's other filters:
 [Copper Nugget] [Wool (any colour)] [Copper Nugget]
 ```
 
-Create's own filter, attribute filter and package filter use iron, brass and zinc nuggets, so the copper nuggets
-here are what set this one apart.
-
 ## Installation
 
 1. Install **NeoForge 21.1.x** for **Minecraft 1.21.1**.
 2. Install **[Create](https://modrinth.com/mod/create) 6.0.x** (developed and tested against 6.0.10).
-3. Put the Fluid Filter jar into your `mods/` folder.
+3. Download the Fluid Filter jar from the [Releases](../../releases) page and put it into your `mods/` folder.
 
 > **Servers:** install it on **both the server and the clients**. Everyone needs the item and the network
 > packet that the fluid list uses.
@@ -79,15 +69,12 @@ here are what set this one apart.
 Yes. The list shows every fluid that is registered in the game, and tanks or pipes from other mods work too,
 as long as they expose their fluid in the usual way.
 
+**My pipe lets nothing through.**
+Check that the filter actually has a fluid selected. An empty filter blocks everything, just like an empty bucket would.
+
 **The drop on my icon is the wrong colour for a modded fluid.**
 For fluids whose colour is baked into their texture (lava, honey, many modded fluids), the icon uses the average
 colour of that texture. It's usually close, but it can't always match perfectly. Water uses a default blue.
-
-**My pipe lets nothing through.**
-Check that the filter actually has a fluid selected. An empty filter blocks everything.
-
-**Can I use it to filter items?**
-No, it is a fluid filter. For items, use Create's regular filters.
 
 **Why doesn't it tell fluids apart if they only differ by extra data (like potions)?**
 The filter remembers the fluid type only. Variants that differ solely by data components are treated as the same fluid.
